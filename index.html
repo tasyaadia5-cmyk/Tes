@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrapbook Keperawatan - Natasya Adia Laura</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ed;
+    --blush: #f2c4c4;
+    --rose: #d4748a;
+    --dusty-mauve: #b5758a;
+    --deep-mauve: #7a3d52;
+    --sage: #8faa8b;
+    --sage-light: #c4d9c2;
+    --warm-brown: #8b5e3c;
+    --tan: #c9a87c;
+    --ivory: #fff8f0;
+    --ink: #2c1a12;
+    --soft-shadow: rgba(122,61,82,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8ddd4;
+    font-family: 'Lato', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(212,116,138,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(143,170,139,0.1) 0%, transparent 50%);
+  }
+
+  /* NAVIGATION */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: rgba(253,246,237,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--blush);
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1.5px solid var(--dusty-mauve);
+    color: var(--deep-mauve);
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--deep-mauve);
+    color: var(--cream);
+  }
+
+  /* SLIDES */
+  .slides-container { padding-top: 60px; }
+
+  .slide {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    animation: fadeSlide 0.5s ease;
+  }
+  .slide.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======================== SLIDE 1 - COVER ======================== */
+  .slide-cover {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fdf0e8 0%, #f7e0e8 50%, #e8f0e0 100%);
+    min-height: 100vh;
+    padding: 80px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-cover.active { display: flex; }
+
+  .cover-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cover-bg-circle.c1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,116,138,0.15), transparent 70%);
+    top: -100px; right: -100px;
+  }
+  .cover-bg-circle.c2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(143,170,139,0.2), transparent 70%);
+    bottom: -80px; left: -80px;
+  }
+  .cover-bg-circle.c3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,124,0.2), transparent 70%);
+    top: 40%; left: 10%;
+  }
+
+  .cover-tape {
+    position: absolute;
+    background: rgba(242,196,196,0.5);
+    border-radius: 2px;
+  }
+  .tape-1 { width: 80px; height: 22px; top: 60px; left: 20%; transform: rotate(-8deg); }
+  .tape-2 { width: 60px; height: 18px; bottom: 80px; right: 15%; transform: rotate(5deg); }
+
+  .cover-card {
+    background: rgba(255,252,248,0.9);
+    border-radius: 4px;
+    padding: 50px 40px;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 6px 6px 30px var(--soft-shadow), -2px -2px 10px rgba(255,255,255,0.8);
+    border: 1px solid rgba(212,116,138,0.2);
+    position: relative;
+    text-align: center;
+  }
+
+  .cover-card::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 24px;
+    background: rgba(212,116,138,0.35);
+    border-radius: 2px;
+  }
+
+  .cover-heart {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .cover-title-main {
+    font-family: 'Abril Fatface', serif;
+    font-size: 42px;
+    color: var(--deep-mauve);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: var(--dusty-mauve);
+    margin-bottom: 6px;
+  }
+
+  .cover-subtitle2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--warm-brown);
+    margin-bottom: 30px;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .cover-divider::before, .cover-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+  }
+  .cover-divider-icon { color: var(--rose); font-size: 16px; }
+
+  .cover-identity {
+    background: linear-gradient(135deg, rgba(242,196,196,0.3), rgba(196,217,194,0.3));
+    border-radius: 12px;
+    padding: 20px 24px;
+    border: 1px solid rgba(212,116,138,0.2);
+    text-align: left;
+  }
+
+  .identity-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 4px 8px;
+    margin-bottom: 6px;
+  }
+  .identity-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dusty-mauve);
+  }
+  .identity-value {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cover-floral {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .fl-1 { top: 20px; left: 20px; transform: rotate(-20deg); }
+  .fl-2 { top: 20px; right: 20px; transform: rotate(20deg); }
+  .fl-3 { bottom: 20px; left: 20px; transform: rotate(15deg); }
+  .fl-4 { bottom: 20px; right: 20px; transform: rotate(-15deg); }
+
+  /* ======================== SHARED PAPER STYLES ======================== */
+  .paper {
+    background: var(--ivory);
+    border-radius: 3px;
+    box-shadow: 4px 4px 20px var(--soft-shadow), 1px 1px 6px rgba(255,255,255,0.9);
+    position: relative;
+    overflow: visible;
+  }
+
+  .paper-lined {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      rgba(143,170,139,0.15) 27px,
+      rgba(143,170,139,0.15) 28px
+    );
+  }
+
+  .sticky {
+    transform-origin: top center;
+    position: relative;
+  }
+  .sticky::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .tape-h {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 22px;
+    border-radius: 2px;
+    z-index: 10;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--deep-mauve);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 22px; }
+
+  .tag-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .body-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #3a2820;
+  }
+
+  .numbered-list {
+    list-style: none;
+    padding: 0;
+  }
+  .numbered-list li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #3a2820;
+  }
+  .numbered-list li .num {
+    min-width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ======================== SLIDE 2 - KASUS ======================== */
+  .slide-kasus {
+    background: linear-gradient(160deg, #fdf4ea 0%, #f5ede8 100%);
+  }
+
+  .kasus-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .kasus-badge {
+    display: inline-block;
+    background: var(--deep-mauve);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .kasus-title {
+    font-family: 'Abril Fatface', serif;
+    font-size: 32px;
+    color: var(--deep-mauve);
+  }
+
+  .kasus-main-paper {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--ivory);
+    padding: 36px 40px;
+    border-radius: 4px;
+    box-shadow: 5px 5px 25px var(--soft-shadow);
+    border-left: 5px solid var(--rose);
+    position: relative;
+  }
+
+  .kasus-main-paper::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: 30px;
+    width: 80px; height: 22px;
+    background: rgba(212,116,138,0.4);
+    border-radius: 2px;
+    transform: rotate(-2deg);
+  }
+
+  .kasus-intro {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--deep-mauve);
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--blush);
+  }
+
+  .kasus-body {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #2c1a12;
+    text-align: justify;
+  }
+
+  .kasus-highlight {
+    background: linear-gradient(to right, rgba(242,196,196,0.4), rgba(242,196,196,0.1));
+    padding: 12px 16px;
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--deep-mauve);
+  }
+
+  .pertanyaan-section {
+    max-width: 820px;
+    margin: 28px auto 0;
+  }
+
+  .pertanyaan-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--deep-mauve);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pertanyaan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .pertanyaan-grid { grid-template-columns: 1fr; }
+  }
+
+  .pertanyaan-card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 2px 2px 12px rgba(122,61,82,0.1);
+    border-top: 3px solid var(--rose);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .pertanyaan-num {
+    width: 28px; height: 28px;
+    background: var(--deep-mauve);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pertanyaan-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* ======================== SLIDE 3 - MASALAH ======================== */
+  .slide-masalah {
+    background: linear-gradient(160deg, #f0ede8 0%, #e8edf0 100%);
+  }
+
+  .masalah-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  @media (max-width: 768px) {
+    .masalah-grid { grid-template-columns: 1fr; }
+  }
+
+  .masalah-card {
+    background: var(--ivory);
+    border-radius: 8px;
+    padding: 24px 20px;
+    box-shadow: 4px 4px 20px var(--soft-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masalah-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .masalah-card.fisik { border-top: 4px solid var(--rose); }
+  .masalah-card.fisik::after { background: var(--rose); }
+
+  .masalah-card.psiko { border-top: 4px solid #9b72cf; }
+  .masalah-card.psiko::after { background: #9b72cf; }
+
+  .masalah-card.sosial { border-top: 4px solid var(--sage); }
+  .masalah-card.sosial::after { background: var(--sage); }
+
+  .masalah-icon { font-size: 32px; margin-bottom: 10px; }
+
+  .masalah-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+  .masalah-card.fisik .masalah-card-title { color: var(--deep-mauve); }
+  .masalah-card.psiko .masalah-card-title { color: #5c3d8f; }
+  .masalah-card.sosial .masalah-card-title { color: #3d6b40; }
+
+  .masalah-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #3a2820;
+    align-items: flex-start;
+  }
+  .masalah-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .fisik .masalah-dot { background: var(--rose); }
+  .psiko .masalah-dot { background: #9b72cf; }
+  .sosial .masalah-dot { background: var(--sage); }
+
+  /* ======================== SLIDE 4 - CURING & CARING ======================== */
+  .slide-cc {
+    background: linear-gradient(160deg, #fdf0f5 0%, #f0fdf4 100%);
+  }
+
+  .cc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (max-width: 640px) {
+    .cc-grid { grid-template-columns: 1fr; }
+  }
+
+  .cc-card {
+    border-radius: 10px;
+    padding: 28px 24px;
+    box-shadow: 5px 5px 22px var(--soft-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cc-card.curing {
+    background: linear-gradient(135deg, #fff0f4, #fff8fa);
+    border: 2px solid rgba(212,116,138,0.3);
+  }
+  .cc-card.caring {
+    background: linear-gradient(135deg, #f0fff4, #f8fff9);
+    border: 2px solid rgba(143,170,139,0.3);
+  }
+
+  .cc-icon-big {
+    font-size: 44px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .cc-card-title {
+    font-family: 'Abril Fatface', serif;
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+  .curing .cc-card-title { color: var(--deep-mauve); }
+  .caring .cc-card-title { color: #2d6a4f; }
+
+  .cc-subtitle {
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .curing .cc-subtitle { color: var(--dusty-mauve); }
+  .caring .cc-subtitle { color: #4a8c6a; }
+
+  .cc-divider {
+    height: 1px;
+    margin: 14px 0;
+  }
+  .curing .cc-divider { background: linear-gradient(to right, var(--blush), transparent); }
+  .caring .cc-divider { background: linear-gradient(to right, var(--sage-light), transparent); }
+
+  /* ======================== SLIDE 5 - DAMPAK ======================== */
+  .slide-dampak {
+    background: linear-gradient(160deg, #fdf4ea 0%, #f8eef8 100%);
+  }
+
+  .dampak-container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .dampak-intro {
+    text-align: center;
+    background: var(--ivory);
+    padding: 22px 30px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: 3px 3px 16px var(--soft-shadow);
+    position: relative;
+  }
+  .dampak-intro::before {
+    content: '';
+    position: absolute;
+    top: -12px; left: 40px;
+    width: 70px; height: 20px;
+    background: rgba(155,114,207,0.35);
+    border-radius: 2px;
+    transform: rotate(-3deg);
+  }
+  .dampak-intro-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--dusty-mauve);
+    line-height: 1.7;
+  }
+
+  .dampak-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dampak-item {
+    display: flex;
+    gap: 16px;
+    background: var(--ivory);
+    padding: 18px 20px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 14px var(--soft-shadow);
+    align-items: flex-start;
+    border-left: 4px solid var(--rose);
+    transition: transform 0.2s;
+  }
+  .dampak-item:nth-child(2) { border-left-color: #9b72cf; }
+  .dampak-item:nth-child(3) { border-left-color: #e07b4a; }
+  .dampak-item:nth-child(4) { border-left-color: var(--sage); }
+  .dampak-item:nth-child(5) { border-left-color: var(--tan); }
+
+  .dampak-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .dampak-item:nth-child(1) .dampak-num { background: var(--rose); }
+  .dampak-item:nth-child(2) .dampak-num { background: #9b72cf; }
+  .dampak-item:nth-child(3) .dampak-num { background: #e07b4a; }
+  .dampak-item:nth-child(4) .dampak-num { background: var(--sage); }
+  .dampak-item:nth-child(5) .dampak-num { background: var(--tan); }
+
+  .dampak-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep-mauve);
+    margin-bottom: 5px;
+  }
+
+  .dampak-desc {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #3a2820;
+  }
+
+  /* ======================== SLIDE 6 - KESEIMBANGAN ======================== */
+  .slide-keseimbangan {
+    background: linear-gradient(160deg, #eef5ee 0%, #fdf8ee 100%);
+  }
+
+  .keseimbangan-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .keseimbangan-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin: 0 auto 28px;
+    max-width: 600px;
+    position: relative;
+  }
+
+  .kes-circle {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Abril Fatface', serif;
+    font-size: 18px;
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .kes-circle.curing-c {
+    background: radial-gradient(circle at 40% 40%, rgba(212,116,138,0.3), rgba(212,116,138,0.08));
+    border: 2px solid rgba(212,116,138,0.4);
+    color: var(--deep-mauve);
+    transform: translateX(30px);
+    z-index: 1;
+  }
+  .kes-circle.caring-c {
+    background: radial-gradient(circle at 60% 40%, rgba(143,170,139,0.3), rgba(143,170,139,0.08));
+    border: 2px solid rgba(143,170,139,0.4);
+    color: #2d6a4f;
+    transform: translateX(-30px);
+    z-index: 1;
+  }
+  .kes-circle .sub { font-size: 11px; font-family: 'Lato', sans-serif; font-weight: 700; margin-top: 4px; opacity: 0.7; }
+
+  .kes-plus {
+    font-family: 'Abril Fatface', serif;
+    font-size: 32px;
+    color: var(--dusty-mauve);
+    z-index: 2;
+    position: relative;
+  }
+
+  .kes-arrow {
+    font-size: 24px;
+    color: var(--tan);
+  }
+
+  .kes-result {
+    background: linear-gradient(135deg, rgba(212,116,138,0.15), rgba(143,170,139,0.15));
+    border-radius: 12px;
+    padding: 12px 20px;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: var(--deep-mauve);
+    border: 1px solid rgba(122,61,82,0.2);
+  }
+
+  .kes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .kes-grid { grid-template-columns: 1fr; }
+    .kes-circle { width: 120px; height: 120px; font-size: 14px; }
+  }
+
+  .kes-card {
+    background: var(--ivory);
+    border-radius: 10px;
+    padding: 18px 16px;
+    box-shadow: 3px 3px 14px var(--soft-shadow);
+    border-top: 3px solid var(--sage);
+    text-align: center;
+  }
+  .kes-card:nth-child(2) { border-top-color: var(--rose); }
+  .kes-card:nth-child(3) { border-top-color: var(--tan); }
+  .kes-card:nth-child(4) { border-top-color: #9b72cf; }
+  .kes-card:nth-child(5) { border-top-color: #e07b4a; }
+  .kes-card:nth-child(6) { border-top-color: var(--sage); }
+
+  .kes-card-icon { font-size: 28px; margin-bottom: 8px; }
+  .kes-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--deep-mauve);
+    margin-bottom: 6px;
+  }
+  .kes-card-text { font-size: 12px; line-height: 1.6; color: #3a2820; }
+
+  /* ======================== SLIDE 7 - REKOMENDASI ======================== */
+  .slide-rekomendasi {
+    background: linear-gradient(160deg, #fdf6ed 0%, #edf5fd 100%);
+  }
+
+  .reko-container {
+    max-width: 940px;
+    margin: 0 auto;
+  }
+
+  .reko-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 640px) {
+    .reko-grid { grid-template-columns: 1fr; }
+  }
+
+  .reko-card {
+    background: var(--ivory);
+    border-radius: 10px;
+    padding: 20px 18px;
+    box-shadow: 3px 3px 16px var(--soft-shadow);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .reko-letter {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Abril Fatface', serif;
+    font-size: 17px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .reko-card:nth-child(1) .reko-letter { background: var(--rose); }
+  .reko-card:nth-child(2) .reko-letter { background: #9b72cf; }
+  .reko-card:nth-child(3) .reko-letter { background: var(--sage); }
+  .reko-card:nth-child(4) .reko-letter { background: var(--tan); }
+  .reko-card:nth-child(5) .reko-letter { background: #e07b4a; }
+  .reko-card:nth-child(6) .reko-letter { background: var(--dusty-mauve); }
+  .reko-card:nth-child(7) .reko-letter { background: #5b7fa6; }
+
+  .reko-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--deep-mauve);
+    margin-bottom: 5px;
+  }
+  .reko-desc { font-size: 12px; line-height: 1.65; color: #3a2820; }
+
+  /* ======================== SLIDE 8 - KESIMPULAN ======================== */
+  .slide-kesimpulan {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px 40px;
+    background: linear-gradient(135deg, #2c1a12 0%, #4a2030 40%, #1e3a2a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-kesimpulan.active { display: flex; }
+
+  .kesimpulan-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .kbc1 { width: 500px; height: 500px; top: -200px; right: -200px; background: radial-gradient(circle, rgba(212,116,138,0.15), transparent 70%); }
+  .kbc2 { width: 400px; height: 400px; bottom: -150px; left: -150px; background: radial-gradient(circle, rgba(143,170,139,0.12), transparent 70%); }
+
+  .kesimpulan-card {
+    background: rgba(255,252,248,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  .kesimpulan-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+
+  .kesimpulan-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: rgba(255,248,240,0.95);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .kesimpulan-quote span {
+    color: var(--blush);
+  }
+
+  .kesimpulan-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .kesimpulan-divider::before, .kesimpulan-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+  .kesimpulan-divider-star { color: var(--blush); font-size: 16px; }
+
+  .kesimpulan-body {
+    font-size: 14px;
+    color: rgba(255,248,240,0.8);
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .kesimpulan-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .kes-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .kes-badge.b1 { background: rgba(212,116,138,0.3); color: var(--blush); border: 1px solid rgba(212,116,138,0.4); }
+  .kes-badge.b2 { background: rgba(143,170,139,0.3); color: var(--sage-light); border: 1px solid rgba(143,170,139,0.4); }
+  .kes-badge.b3 { background: rgba(201,168,124,0.3); color: #e8c89a; border: 1px solid rgba(201,168,124,0.4); }
+
+  .slide-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .slide-num {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--dusty-mauve);
+    background: rgba(212,116,138,0.12);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .slide-main-title {
+    font-family: 'Abril Fatface', serif;
+    font-size: 30px;
+    color: var(--deep-mauve);
+  }
+
+  /* PAGE INDICATOR */
+  .page-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 1000;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(122,61,82,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--deep-mauve);
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  /* DECORATIVE ELEMENTS */
+  .deco-washi {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="goTo(0)">Identitas</button>
+  <button class="nav-btn" onclick="goTo(1)">Kasus</button>
+  <button class="nav-btn" onclick="goTo(2)">Masalah</button>
+  <button class="nav-btn" onclick="goTo(3)">Curing & Caring</button>
+  <button class="nav-btn" onclick="goTo(4)">Dampak</button>
+  <button class="nav-btn" onclick="goTo(5)">Keseimbangan</button>
+  <button class="nav-btn" onclick="goTo(6)">Rekomendasi</button>
+  <button class="nav-btn" onclick="goTo(7)">Kesimpulan</button>
+</nav>
+
+<div class="slides-container">
+
+  <!-- ====== SLIDE 1: COVER ====== -->
+  <div class="slide slide-cover active" id="slide-0">
+    <div class="cover-bg-circle c1"></div>
+    <div class="cover-bg-circle c2"></div>
+    <div class="cover-bg-circle c3"></div>
+    <div class="cover-tape tape-1"></div>
+    <div class="cover-tape tape-2"></div>
+
+    <div class="cover-card">
+      <div class="cover-floral fl-1">🌸</div>
+      <div class="cover-floral fl-2">🌿</div>
+      <div class="cover-floral fl-3">🌹</div>
+      <div class="cover-floral fl-4">🍃</div>
+
+      <span class="cover-heart">🩺</span>
+      <div class="cover-title-main">Caring & Curing</div>
+      <div class="cover-subtitle">dalam Praktik Keperawatan</div>
+      <div class="cover-subtitle2">Studi Kasus: Diabetes Mellitus Tipe 2 dengan Komplikasi Luka Kaki Diabetik</div>
+
+      <div class="cover-divider">
+        <span class="cover-divider-icon">✦</span>
+      </div>
+
+      <div class="cover-identity">
+        <div class="identity-row">
+          <span class="identity-label">Nama</span>
+          <span class="identity-value">Natasya Adia Laura</span>
+        </div>
+        <div class="identity-row">
+          <span class="identity-label">NIM</span>
+          <span class="identity-value">25142010062</span>
+        </div>
+        <div class="identity-row">
+          <span class="identity-label">Program Studi</span>
+          <span class="identity-value">S1 Keperawatan dan Profesi Ners</span>
+        </div>
+        <div class="identity-row">
+          <span class="identity-label">Kelas</span>
+          <span class="identity-value">B25</span>
+        </div>
+        <div class="identity-row">
+          <span class="identity-label">Mata Kuliah</span>
+          <span class="identity-value">Konsep Dasar Keperawatan</span>
+        </div>
+        <div class="identity-row">
+          <span class="identity-label">Dosen Pengampu</span>
+          <span class="identity-value">Titik Nuryanti., S.Kep., Ns., M.Kep</span>
+        </div>
+      </div>
+
+      <div class="cover-divider" style="margin-top:20px;">
+        <span class="cover-divider-icon">🌸</span>
+      </div>
+
+      <div style="font-family:'Dancing Script',cursive; font-size:16px; color:var(--dusty-mauve); margin-top:4px;">
+        "To cure sometimes, to relieve often, to comfort always."
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 2: KASUS ====== -->
+  <div class="slide slide-kasus" id="slide-1">
+    <div class="slide-header">
+      <div class="slide-num">Slide 02</div>
+      <div class="slide-main-title">📋 Kasus & Pertanyaan</div>
+    </div>
+
+    <div class="kasus-main-paper">
+      <div class="kasus-intro">
+        Skenario Klinis — Pasien Laki-Laki, 65 Tahun — Ruang Penyakit Dalam
+      </div>
+      <div class="kasus-body">
+        Seorang pasien laki-laki berusia 65 tahun dirawat di ruang penyakit dalam dengan diagnosis <strong>Diabetes Mellitus tipe 2</strong> dengan komplikasi luka kaki diabetik. Pasien telah dirawat selama 5 hari dan menjalani perawatan luka serta terapi insulin. Selama perawatan, perawat secara rutin melakukan tindakan medis seperti pemberian obat, pemeriksaan kadar gula darah, dan perawatan luka sesuai instruksi dokter.
+      </div>
+      <div class="kasus-highlight">
+        ❝ Namun, pasien terlihat sering murung, jarang berbicara, dan <strong>menolak makan</strong>. Saat ditanya, pasien mengatakan bahwa ia merasa <strong>takut kehilangan kakinya</strong> karena kemungkinan amputasi. ❞
+      </div>
+      <div class="kasus-body">
+        Keluarga pasien juga menyampaikan kepada perawat bahwa pasien merasa <strong>kesepian dan kurang diperhatikan</strong>, karena sebagian perawat hanya datang untuk melakukan tindakan medis tanpa memberikan waktu untuk berbicara atau mendengarkan keluhan pasien. Di sisi lain, kondisi ruang rawat inap sedang cukup sibuk karena jumlah pasien yang banyak, sehingga perawat harus bekerja dengan cepat untuk menyelesaikan tindakan medis pada setiap pasien.
+      </div>
+      <div class="kasus-highlight" style="border-left-color:var(--sage); background:linear-gradient(to right, rgba(143,170,139,0.15), transparent);">
+        🌿 Pada suatu kesempatan, seorang <strong>mahasiswa praktik</strong> mencoba berbicara dengan pasien dan memberikan dukungan emosional. Pasien terlihat lebih tenang dan mulai menceritakan kekhawatirannya mengenai penyakitnya serta kondisi keluarganya di rumah.
+      </div>
+    </div>
+
+    <div class="pertanyaan-section">
+      <div class="pertanyaan-title">
+        <span>📝</span>
+        <span style="font-family:'Abril Fatface',serif; color:var(--deep-mauve);">Pertanyaan Analisis</span>
+      </div>
+      <div class="pertanyaan-grid">
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">1</div>
+          <div class="pertanyaan-text">Identifikasi masalah yang muncul pada kasus tersebut.</div>
+        </div>
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">2</div>
+          <div class="pertanyaan-text">Jelaskan tindakan yang termasuk <em>curing</em> dalam kasus tersebut.</div>
+        </div>
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">3</div>
+          <div class="pertanyaan-text">Jelaskan tindakan yang mencerminkan <em>caring</em> dalam kasus tersebut.</div>
+        </div>
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">4</div>
+          <div class="pertanyaan-text">Analisis dampak kurangnya perilaku caring terhadap kondisi psikologis pasien.</div>
+        </div>
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">5</div>
+          <div class="pertanyaan-text">Jelaskan bagaimana seharusnya perawat menyeimbangkan <em>caring</em> dan <em>curing</em> dalam pelayanan keperawatan.</div>
+        </div>
+        <div class="pertanyaan-card">
+          <div class="pertanyaan-num">6</div>
+          <div class="pertanyaan-text">Berikan rekomendasi tindakan caring yang dapat dilakukan perawat pada kasus tersebut.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 3: MASALAH ====== -->
+  <div class="slide slide-masalah" id="slide-2">
+    <div class="slide-header">
+      <div class="slide-num">Slide 03 — Jawaban No. 1</div>
+      <div class="slide-main-title">🔍 Identifikasi Masalah</div>
+    </div>
+
+    <div class="masalah-grid">
+      <!-- FISIK -->
+      <div class="masalah-card fisik">
+        <div class="masalah-icon">🦵</div>
+        <div class="masalah-card-title">a. Masalah Fisik</div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Diabetes Mellitus tipe 2 dengan komplikasi luka kaki diabetik</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Risiko amputasi ekstremitas bawah akibat komplikasi DM tipe 2</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Ketergantungan terapi insulin dan perawatan luka harian</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Risiko infeksi dan gangguan integritas jaringan pada kaki</span></div>
+      </div>
+
+      <!-- PSIKOLOGIS -->
+      <div class="masalah-card psiko">
+        <div class="masalah-icon">🧠</div>
+        <div class="masalah-card-title">b. Masalah Psikologis</div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Kecemasan dan ketakutan akan kemungkinan amputasi kaki</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Depresi ringan: murung, jarang bicara, menolak makan</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Perasaan kesepian dan kurang diperhatikan oleh tenaga kesehatan selama perawatan</span></div>
+      </div>
+
+      <!-- SOSIAL -->
+      <div class="masalah-card sosial">
+        <div class="masalah-icon">🤝</div>
+        <div class="masalah-card-title">c. Masalah Sosial</div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Kurangnya dukungan emosional dari tenaga kesehatan (komunikasi terapeutik)</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Pasien merasa terisolasi secara emosional di lingkungan rawat inap</span></div>
+        <div class="masalah-item"><span class="masalah-dot"></span><span>Keluarga merasa diabaikan ketika menyampaikan kekhawatiran pada perawat</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 4: CURING & CARING ====== -->
+  <div class="slide slide-cc" id="slide-3">
+    <div class="slide-header">
+      <div class="slide-num">Slide 04 — Jawaban No. 2 & 3</div>
+      <div class="slide-main-title">⚕️ Perilaku Curing & Caring</div>
+    </div>
+
+    <div class="cc-grid">
+      <!-- CURING -->
+      <div class="cc-card curing">
+        <span class="cc-icon-big">💊</span>
+        <div class="cc-card-title">CURING</div>
+        <div class="cc-subtitle">Tindakan medis yang berfokus pada pengobatan penyakit secara biologis/klinis untuk menyembuhkan atau mengatasi kondisi patologis pasien.</div>
+        <div class="cc-divider"></div>
+        <ul class="numbered-list">
+          <li>
+            <span class="num" style="background:var(--rose);color:white;">1</span>
+            <span>Perawat memberikan obat sesuai instruksi dokter</span>
+          </li>
+          <li>
+            <span class="num" style="background:var(--rose);color:white;">2</span>
+            <span>Monitoring glukosa darah untuk memantau perkembangan DM tipe 2 dan menyesuaikan dosis insulin</span>
+          </li>
+          <li>
+            <span class="num" style="background:var(--rose);color:white;">3</span>
+            <span>Tindakan <em>wound care</em> pada luka kaki diabetik secara prosedural</span>
+          </li>
+          <li>
+            <span class="num" style="background:var(--rose);color:white;">4</span>
+            <span>Pemberian insulin sebagai terapi farmakologis utama DM tipe 2 untuk mengontrol kadar gula darah pasien</span>
+          </li>
+        </ul>
+        <div style="margin-top:16px; padding:10px 14px; background:rgba(212,116,138,0.08); border-radius:8px; font-size:11.5px; color:var(--deep-mauve); font-style:italic;">
+          🏥 Dilakukan oleh perawat sebagai bagian dari protokol medis rutin
+        </div>
+      </div>
+
+      <!-- CARING -->
+      <div class="cc-card caring">
+        <span class="cc-icon-big">💚</span>
+        <div class="cc-card-title">CARING</div>
+        <div class="cc-subtitle">Tindakan keperawatan yang berfokus pada aspek humanistik secara holistik — dilakukan mahasiswa praktik, namun seharusnya dilakukan oleh perawat.</div>
+        <div class="cc-divider"></div>
+        <ul class="numbered-list">
+          <li>
+            <span class="num" style="background:#2d6a4f;color:white;">1</span>
+            <span>Meluangkan waktu untuk berbicara dan mendengarkan keluhan pasien</span>
+          </li>
+          <li>
+            <span class="num" style="background:#2d6a4f;color:white;">2</span>
+            <span>Memberikan dukungan emosional secara aktif</span>
+          </li>
+          <li>
+            <span class="num" style="background:#2d6a4f;color:white;">3</span>
+            <span>Menciptakan ruang aman sehingga pasien mampu menceritakan kekhawatirannya mengenai penyakit dan kondisi keluarga</span>
+          </li>
+          <li>
+            <span class="num" style="background:#2d6a4f;color:white;">4</span>
+            <span>Hadir secara penuh dan empatik tanpa terburu-buru</span>
+          </li>
+        </ul>
+        <div style="margin-top:16px; padding:10px 14px; background:rgba(143,170,139,0.12); border-radius:8px; font-size:11.5px; color:#2d6a4f; font-style:italic;">
+          🌿 Dilakukan mahasiswa praktik — hasilnya: pasien lebih tenang dan mau bercerita
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 5: DAMPAK ====== -->
+  <div class="slide slide-dampak" id="slide-4">
+    <div class="slide-header">
+      <div class="slide-num">Slide 05 — Jawaban No. 4</div>
+      <div class="slide-main-title">⚠️ Dampak Kurangnya Caring</div>
+    </div>
+
+    <div class="dampak-container">
+      <div class="dampak-intro">
+        <div class="dampak-intro-text">
+          Ketika aspek <em>caring</em> diabaikan, dampaknya tidak hanya dirasakan secara emosional — tetapi juga dapat memperburuk kondisi fisik pasien secara langsung melalui mekanisme bio-psiko-sosial.
+        </div>
+      </div>
+
+      <div class="dampak-list">
+        <div class="dampak-item">
+          <div class="dampak-num">1</div>
+          <div>
+            <div class="dampak-title">Peningkatan Kecemasan yang Tidak Terkelola</div>
+            <div class="dampak-desc">Pasien yang tidak mendapat ruang untuk mengungkapkan ketakutannya akan amputasi mengalami kecemasan yang tidak terkelola, yang secara fisiologis dapat meningkatkan kadar kortisol dan memperburuk kontrol gula darah.</div>
+          </div>
+        </div>
+
+        <div class="dampak-item">
+          <div class="dampak-num">2</div>
+          <div>
+            <div class="dampak-title">Depresi dan Withdrawal Sosial</div>
+            <div class="dampak-desc">Sikap murung, jarang bicara, dan menolak makan merupakan tanda-tanda depresi reaktif. Kurangnya koneksi emosional dengan perawat memperkuat perasaan bahwa dirinya tidak berharga dan tidak diperhatikan.</div>
+          </div>
+        </div>
+
+        <div class="dampak-item">
+          <div class="dampak-num">3</div>
+          <div>
+            <div class="dampak-title">Penurunan Motivasi Sembuh</div>
+            <div class="dampak-desc">Pasien yang merasa tidak diperhatikan cenderung tidak kooperatif dalam pengobatan, seperti menolak makan — yang berbahaya bagi pasien diabetes karena dapat menyebabkan hipoglikemia.</div>
+          </div>
+        </div>
+
+        <div class="dampak-item">
+          <div class="dampak-num">4</div>
+          <div>
+            <div class="dampak-title">Kesepian dan Perasaan Terisolasi</div>
+            <div class="dampak-desc">Meskipun berada di lingkungan ramai, pasien mengalami <em>loneliness</em> emosional yang memperburuk kondisi mentalnya dan menghambat proses pemulihan holistik.</div>
+          </div>
+        </div>
+
+        <div class="dampak-item">
+          <div class="dampak-num">5</div>
+          <div>
+            <div class="dampak-title">Hilangnya Kepercayaan pada Tenaga Kesehatan</div>
+            <div class="dampak-desc">Pasien dan keluarga kehilangan kepercayaan terhadap tim perawat, yang dapat berdampak pada kepatuhan jangka panjang terhadap terapi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 6: KESEIMBANGAN ====== -->
+  <div class="slide slide-keseimbangan" id="slide-5">
+    <div class="slide-header">
+      <div class="slide-num">Slide 06 — Jawaban No. 5</div>
+      <div class="slide-main-title">⚖️ Menyeimbangkan Caring & Curing</div>
+    </div>
+
+    <div class="keseimbangan-container">
+      <div class="keseimbangan-visual">
+        <div class="kes-circle curing-c">CURING<div class="sub">Bio-Klinis</div></div>
+        <div class="kes-plus">+</div>
+        <div class="kes-circle caring-c">CARING<div class="sub">Humanistik</div></div>
+      </div>
+      <div class="kes-result" style="max-width:400px; margin:0 auto 28px;">
+        ✨ Pelayanan Keperawatan Holistik & Berkualitas ✨
+      </div>
+
+      <div class="kes-grid">
+        <div class="kes-card">
+          <div class="kes-card-icon">🔗</div>
+          <div class="kes-card-title">Integrasi dalam Setiap Tindakan</div>
+          <div class="kes-card-text">Saat melakukan tindakan curing (merawat luka), perawat menyelipkan komunikasi terapeutik: menjelaskan prosedur, menanyakan perasaan pasien, dan memberikan kata-kata penguatan.</div>
+        </div>
+        <div class="kes-card">
+          <div class="kes-card-icon">⏰</div>
+          <div class="kes-card-title">Manajemen Waktu Terstruktur</div>
+          <div class="kes-card-text">Meskipun ruangan sibuk, perawat dapat mengalokasikan 5–10 menit khusus per pasien untuk interaksi emosional — tidak harus lama, tetapi harus bermakna dan terfokus.</div>
+        </div>
+        <div class="kes-card">
+          <div class="kes-card-icon">🌐</div>
+          <div class="kes-card-title">Pendekatan Holistik Bio-Psiko-Sosio-Spiritual</div>
+          <div class="kes-card-text">Perawat tidak hanya menilai kondisi fisik, tetapi juga mengkaji kondisi psikologis, sosial, dan spiritual pasien dalam setiap pengkajian keperawatan.</div>
+        </div>
+        <div class="kes-card">
+          <div class="kes-card-icon">💬</div>
+          <div class="kes-card-title">Komunikasi Terapeutik Konsisten</div>
+          <div class="kes-card-text">Menggunakan teknik mendengarkan aktif, kontak mata, dan bahasa tubuh terbuka untuk menciptakan kepercayaan dan keterbukaan pasien.</div>
+        </div>
+        <div class="kes-card">
+          <div class="kes-card-icon">👥</div>
+          <div class="kes-card-title">Kolaborasi Tim</div>
+          <div class="kes-card-text">Melibatkan psikolog klinis, konselor, atau pekerja sosial bila menemukan pasien dengan tanda-tanda gangguan psikologis seperti pada kasus ini.</div>
+        </div>
+        <div class="kes-card">
+          <div class="kes-card-icon">📚</div>
+          <div class="kes-card-title">Pendidikan Kesehatan Berbasis Empati</div>
+          <div class="kes-card-text">Memberikan edukasi tentang penyakit dengan pendekatan yang mendukung, bukan menakutkan, sehingga pasien lebih siap secara mental menghadapi kondisinya.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 7: REKOMENDASI ====== -->
+  <div class="slide slide-rekomendasi" id="slide-6">
+    <div class="slide-header">
+      <div class="slide-num">Slide 07 — Jawaban No. 6</div>
+      <div class="slide-main-title">💡 Rekomendasi Tindakan Caring</div>
+    </div>
+
+    <div class="reko-container">
+      <div class="reko-grid">
+        <div class="reko-card">
+          <div class="reko-letter">A</div>
+          <div>
+            <div class="reko-title">Asesmen Psikososial Rutin</div>
+            <div class="reko-desc">Melakukan pengkajian psikologis singkat setiap hari menggunakan skala kecemasan/depresi sederhana (misal PHQ-2 atau HADS) untuk mendeteksi dini gangguan emosional.</div>
+          </div>
+        </div>
+        <div class="reko-card">
+          <div class="reko-letter">B</div>
+          <div>
+            <div class="reko-title">Ronde Caring Harian</div>
+            <div class="reko-desc">Menetapkan jadwal "caring round" — kunjungan singkat khusus untuk berbicara dengan pasien, bukan untuk tindakan medis, melainkan untuk mendengar dan memvalidasi perasaan pasien.</div>
+          </div>
+        </div>
+        <div class="reko-card">
+          <div class="reko-letter">C</div>
+          <div>
+            <div class="reko-title">Informed Emotional Support</div>
+            <div class="reko-desc">Ketika pasien menyampaikan ketakutan akan amputasi, perawat memberikan informasi yang akurat namun empatik, disertai penjelasan tentang langkah pencegahan yang sedang dilakukan tim medis.</div>
+          </div>
+        </div>
+        <div class="reko-card">
+          <div class="reko-letter">D</div>
+          <div>
+            <div class="reko-title">Pelibatan Keluarga Secara Aktif</div>
+            <div class="reko-desc">Mengadakan family meeting singkat untuk mengedukasi keluarga cara memberikan dukungan emosional yang tepat kepada pasien selama hospitalisasi.</div>
+          </div>
+        </div>
+        <div class="reko-card">
+          <div class="reko-letter">E</div>
+          <div>
+            <div class="reko-title">Dokumentasi Kebutuhan Emosional</div>
+            <div class="reko-desc">Mencatat kebutuhan psikologis pasien dalam catatan keperawatan sebagai bagian dari rencana asuhan, bukan hanya tindakan fisik saja.</div>
+          </div>
+        </div>
+        <div class="reko-card">
+          <div class="reko-letter">F</div>
+          <div>
+            <div class="reko-title">Penggunaan Sentuhan Terapeutik</div>
+            <div class="reko-desc">Sentuhan ringan yang tepat (misalnya memegang tangan saat pasien tampak cemas) terbukti secara ilmiah menurunkan kortisol dan meningkatkan rasa aman pada pasien rawat inap.</div>
+          </div>
+        </div>
+        <div class="reko-card" style="grid-column: 1 / -1;">
+          <div class="reko-letter">G</div>
+          <div>
+            <div class="reko-title">Program "Pasien Bicara"</div>
+            <div class="reko-desc">Mengalokasikan sesi terjadwal di mana pasien diberi kesempatan bercerita bebas kepada perawat atau mahasiswa praktik tanpa agenda medis — seperti yang berhasil dilakukan mahasiswa dalam kasus ini. Program ini terbukti efektif menurunkan kecemasan dan meningkatkan rasa dihargai pasien.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 8: KESIMPULAN ====== -->
+  <div class="slide slide-kesimpulan" id="slide-7">
+    <div class="kesimpulan-bg-circle kbc1"></div>
+    <div class="kesimpulan-bg-circle kbc2"></div>
+
+    <div class="kesimpulan-card">
+      <span class="kesimpulan-icon">🕊️</span>
+      <div class="kesimpulan-quote">
+        "Kasus ini menegaskan bahwa <span>curing tanpa caring</span> menghasilkan perawatan yang <span>tidak lengkap</span>."
+      </div>
+
+      <div class="kesimpulan-divider">
+        <span class="kesimpulan-divider-star">✦</span>
+      </div>
+
+      <div class="kesimpulan-body">
+        Pemulihan pasien bukan hanya tentang luka yang sembuh secara fisik, tetapi tentang <strong style="color:var(--blush);">manusia yang merasa dihargai, didengar, dan dipedulikan secara menyeluruh.</strong>
+        <br><br>
+        Dalam kasus pasien laki-laki berusia 65 tahun dengan DM tipe 2 ini, tindakan <em>curing</em> (pemberian insulin, perawatan luka, monitoring gula darah) telah dilakukan dengan baik secara klinis. Namun, aspek <em>caring</em> — mendengarkan, hadir secara empatik, dan memberikan dukungan psikologis — justru terabaikan hingga pasien mengalami kecemasan, depresi reaktif, dan menolak makan.
+        <br><br>
+        Mahasiswa praktik yang meluangkan waktu untuk berbicara dengan pasien berhasil membuktikan bahwa <strong style="color:#c4d9c2;">lima belas menit kehadiran yang tulus</strong> mampu mengubah kondisi psikologis pasien secara signifikan — sesuatu yang tidak dapat dicapai hanya dengan obat-obatan.
+        <br><br>
+        Oleh karena itu, perawat profesional hendaknya mengintegrasikan <em>caring</em> dan <em>curing</em> sebagai satu kesatuan dalam setiap tindakan keperawatan — karena itulah esensi dari pelayanan keperawatan yang holistik dan bermartabat.
+      </div>
+
+      <div class="kesimpulan-badges">
+        <span class="kes-badge b1">💊 Curing</span>
+        <span class="kes-badge b2">💚 Caring</span>
+        <span class="kes-badge b3">🌟 Holistik</span>
+      </div>
+
+      <div style="margin-top:28px; font-family:'Dancing Script',cursive; font-size:18px; color:rgba(255,248,240,0.6);">
+        — Natasya Adia Laura, 2025 —
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PAGE INDICATOR -->
+<div class="page-indicator" id="pageIndicator"></div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const totalSlides = slides.length;
+  let current = 0;
+
+  // Build dots
+  const indicator = document.getElementById('pageIndicator');
+  for (let i = 0; i < totalSlides; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    indicator.appendChild(d);
+  }
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    navBtns[current].classList.remove('active');
+    indicator.children[current].classList.remove('active');
+
+    current = n;
+    slides[current].classList.add('active');
+    navBtns[current].classList.add('active');
+    indicator.children[current].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && current < totalSlides - 1) goTo(current + 1);
+    if (e.key === 'ArrowLeft' && current > 0) goTo(current - 1);
+  });
+</script>
+
+</body>
+</html>
